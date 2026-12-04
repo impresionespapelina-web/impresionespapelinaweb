@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAPELERÍA CREATIVA | Papelina Impresiones</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --bg-sand: #F6EFEA;
+      --rose-dusty: #E58C8A;
+      --rose-deep: #C86D75;
+      --sage: #6E947E;
+      --espresso: #3D312E;
+      --espresso-soft: #6B5B56;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--espresso);
+    }
+    h1, h2, h3, .font-serif-brand {
+      font-family: 'Playfair Display', serif;
+    }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid #EFE4DD;
+      box-shadow: 0 8px 24px -10px rgba(61, 49, 46, 0.08);
+    }
+    .btn-primary {
+      background-color: var(--rose-deep);
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #B45A62;
+    }
+    .badge-discount {
+      background-color: #E9F2EC;
+      color: #456B55;
+      border: 1px solid #C8DFD0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#FDFBF7]/95 backdrop-blur border-b border-[#EFE4DD]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- LOGO SVG PAPELINA IMPRESIONES -->
+        <div class="w-12 h-12 rounded-2xl bg-white border border-[#EFE4DD] flex items-center justify-center shadow-sm shrink-0 p-1.5">
+          <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26 16H64C86 16 99 28 99 47C99 66 85 77 63 77H44V69H61C77 69 86 60 86 47C86 33 77 25 61 25H41V104H26V16Z" fill="#E89390"/>
+            <path d="M22 16H45V23H22V16Z" fill="#E89390"/>
+            <path d="M22 98H52V105H22V98Z" fill="#E89390"/>
+            <path d="M41 72C46 66 56 62 61 67C66 72 62 83 51 91C44 96 41 101 41 104C39 97 34 91 28 84C22 77 23 68 30 66C35 64 39 68 41 72Z" fill="#FDFBF7"/>
+            <path d="M41 74C45 69 53 67 56 71C59 75 55 83 47 89C43 92 41 96 41 99C40 94 36 89 32 84C28 79 29 72 34 70C37 69 39 71 41 74Z" fill="#E89390" opacity="0.25"/>
+            <path d="M71 36C72 44 73 45 81 46C73 47 72 48 71 56C70 48 69 47 61 46C69 45 70 44 71 36Z" fill="#E89390"/>
+            <circle cx="82" cy="57" r="3.2" fill="#E89390"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold tracking-wide text-[#3D312E] leading-tight">
+            PAPELERÍA CREATIVA
+          </h1>
+          <p class="text-[11px] md:text-xs font-semibold tracking-wider text-[#C86D75] uppercase">
+            PAPELERÍA CREATIVA, LIBRERÍA Y DETALLES PERSONALIZADOS · PEDIDOS HECHOS CON AMOR
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="btnViewCatalog" onclick="switchMainView('catalog')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#C86D75] text-white shadow-sm">
+          Catálogo
+        </button>
+        <button id="btnOpenCart" onclick="toggleCart(true)" class="relative px-4 py-2 rounded-xl text-sm font-semibold bg-[#F6EFEA] text-[#3D312E] border border-[#E5D5CC] hover:bg-[#EFE4DD] flex items-center gap-2">
+          <span>Carrito</span>
+          <span id="cartCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-[#C86D75] text-white font-bold">0</span>
+        </button>
+        <button id="btnViewAdmin" onclick="openAdminAccess()" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#E5D5CC] text-[#6B5B56] hover:bg-[#F6EFEA]">
+          🔒 Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+
+    <!-- ==================== VISTA 1: CATÁLOGO PÚBLICO ==================== -->
+    <section id="viewCatalog" class="space-y-8">
+      <!-- Banner de bienvenida -->
+      <div class="rounded-3xl bg-gradient-to-r from-[#F6EFEA] via-[#FDF6F4] to-[#F3EBE5] border border-[#EADCD3] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#C86D75] border border-[#EADCD3]">
+            Papelina Impresiones · Pedro Luro
+          </span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#3D312E]">
+            PAPELERÍA CREATIVA
+          </h2>
+          <p class="text-sm md:text-base text-[#6B5B56]">
+            PAPELERÍA CREATIVA, LIBRERÍA Y DETALLES PERSONALIZADOS · PEDIDOS HECHOS CON AMOR.
+            Elige tus productos, aprovecha los descuentos automáticos por cantidad y envíanos tu pedido directo por WhatsApp.
+          </p>
+        </div>
+        <div class="bg-white/90 border border-[#EADCD3] rounded-2xl p-4 text-xs text-[#6B5B56] space-y-1.5 shrink-0">
+          <p class="font-bold text-[#3D312E]">✨ Descuentos automáticos por cantidad</p>
+          <p>• Precios mayoristas aplicados al sumar unidades</p>
+          <p>• Pedidos personalizados con 50% de seña</p>
+          <p>• Envíos a todo el país y entregas locales</p>
+        </div>
+      </div>
+
+      <!-- Buscador y Filtros -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+        <input id="searchCatalog" type="text" oninput="renderCatalog()" placeholder="Buscar agendas, stickers, tarjetas, calendarios..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl bg-white border border-[#E5D5CC] text-sm focus:outline-none focus:border-[#C86D75]" />
+        <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Grilla de Productos -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== VISTA 2: PANEL ADMINISTRATIVO ==================== -->
+    <section id="viewAdmin" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFE4DD] pb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-[#3D312E]">Panel Administrativo</h2>
+          <p class="text-xs text-[#6B5B56]">Gestión privada de insumos, costos, precios por cantidad, comparación zonal y balance mensual.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchAdminTab('insumos')" id="tabInsumos" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#3D312E] text-white">1. Insumos</button>
+          <button onclick="switchAdminTab('productos')" id="tabProductos" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#F6EFEA] text-[#3D312E]">2. Productos y Precios</button>
+          <button onclick="switchAdminTab('balance')" id="tabBalance" class="admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#F6EFEA] text-[#3D312E]">3. Ventas y Balance</button>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 1: INSUMOS -->
+      <div id="panelInsumos" class="space-y-6">
+        <div class="card-soft rounded-2xl p-5">
+          <h3 class="text-lg font-bold mb-3">Cargar o actualizar insumo</h3>
+          <form onsubmit="saveInsumo(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="hidden" id="insumoId" />
+            <input id="insumoNombre" required placeholder="Ej: Papel Fotográfico 180g" class="px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            <input id="insumoPrecioLote" type="number" step="0.01" required placeholder="Precio compra paquete ($)" class="px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            <input id="insumoCantidadLote" type="number" step="0.01" required placeholder="Unidades / hojas que trae" class="px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            <button type="submit" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold">Guardar Insumo</button>
+          </form>
+        </div>
+
+        <div class="card-soft rounded-2xl overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#F6EFEA] text-[#3D312E]">
+              <tr>
+                <th class="p-3.5">Insumo</th>
+                <th class="p-3.5">Precio Paquete</th>
+                <th class="p-3.5">Rinde (Unid.)</th>
+                <th class="p-3.5">Costo Unitario</th>
+                <th class="p-3.5 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="insumosTableBody" class="divide-y divide-[#EFE4DD]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 2: PRODUCTOS Y CALCULADORA -->
+      <div id="panelProductos" class="hidden space-y-6">
+        <div class="card-soft rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" id="formProductTitle">Nuevo Producto + Calculadora de Precios</h3>
+            <button type="button" onclick="resetProductForm()" class="text-xs text-[#C86D75] underline">Limpiar formulario</button>
+          </div>
+
+          <input type="hidden" id="prodId" />
+
+          <!-- Bloque A: Datos generales -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nombre del producto</label>
+              <input id="prodNombre" placeholder="Ej: Agenda 2027 Personalizada A5" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Categoría</label>
+              <input id="prodCategoria" placeholder="Ej: Agendas y Cuadernos" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Descripción corta (Catálogo)</label>
+              <input id="prodDesc" placeholder="Tapa dura laminada, 100 hojas, elástico..." class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+          </div>
+
+          <!-- Bloque B: Receta de insumos -->
+          <div class="p-4 rounded-xl bg-[#FDFBF7] border border-[#EFE4DD] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[#3D312E]">B. Insumos que lleva este producto (Costos Directos)</span>
+              <div class="flex gap-2">
+                <select id="selectInsumoReceta" class="px-3 py-1.5 rounded-lg border border-[#E5D5CC] text-xs bg-white"></select>
+                <input id="cantInsumoReceta" type="number" step="0.1" value="1" min="0.1" class="w-20 px-2.5 py-1.5 rounded-lg border border-[#E5D5CC] text-xs" />
+                <button type="button" onclick="addInsumoToRecipe()" class="px-3 py-1.5 rounded-lg bg-[#3D312E] text-white text-xs font-semibold">+ Agregar</button>
+              </div>
+            </div>
+            <div id="recipeList" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <!-- Bloque C y D: Costos fijos, margen y comparación zona -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">C. Costos Fijos Prorrateados ($)</label>
+              <input id="prodCostoFijo" type="number" value="500" oninput="recalcProductPreview()" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">D. Margen de Ganancia (%)</label>
+              <input id="prodMargen" type="number" value="80" oninput="recalcProductPreview()" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Precio Mínimo Zona ($)</label>
+              <input id="prodZonaMin" type="number" value="0" oninput="recalcProductPreview()" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Precio Máximo Zona ($)</label>
+              <input id="prodZonaMax" type="number" value="0" oninput="recalcProductPreview()" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+          </div>
+
+          <!-- Bloque E: Escalas por cantidad -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#F6EFEA]/70 border border-[#EFE4DD]">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tramo 2: Desde (unid.) / % Descuento</label>
+              <div class="flex gap-2">
+                <input id="tier2Min" type="number" value="10" oninput="recalcProductPreview()" class="w-1/2 px-3 py-1.5 rounded-lg border border-[#E5D5CC] text-xs bg-white" />
+                <input id="tier2Disc" type="number" value="10" oninput="recalcProductPreview()" class="w-1/2 px-3 py-1.5 rounded-lg border border-[#E5D5CC] text-xs bg-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tramo 3: Desde (unid.) / % Descuento</label>
+              <div class="flex gap-2">
+                <input id="tier3Min" type="number" value="30" oninput="recalcProductPreview()" class="w-1/2 px-3 py-1.5 rounded-lg border border-[#E5D5CC] text-xs bg-white" />
+                <input id="tier3Disc" type="number" value="20" oninput="recalcProductPreview()" class="w-1/2 px-3 py-1.5 rounded-lg border border-[#E5D5CC] text-xs bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen en vivo -->
+          <div id="liveCalcBox" class="p-4 rounded-2xl bg-[#3D312E] text-white flex flex-wrap items-center justify-between gap-4"></div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="saveProduct()" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-bold shadow-sm">
+              Guardar y Publicar en Catálogo
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de productos en Admin -->
+        <div class="card-soft rounded-2xl overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#F6EFEA]">
+              <tr>
+                <th class="p-3.5">Producto</th>
+                <th class="p-3.5">Costo Total</th>
+                <th class="p-3.5">Precio Base</th>
+                <th class="p-3.5">Ganancia Unit.</th>
+                <th class="p-3.5">Vs. Zona</th>
+                <th class="p-3.5 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTable" class="divide-y divide-[#EFE4DD]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 3: VENTAS, COMPRAS Y BALANCE MENSUAL -->
+      <div id="panelBalance" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-bold">Control Mensual de Ventas y Compras</h3>
+          <input type="month" id="filterMonth" onchange="renderBalance()" class="px-3.5 py-2 rounded-xl border border-[#E5D5CC] bg-white text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="balanceCards"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form onsubmit="addMovement(event, 'venta')" class="card-soft rounded-2xl p-5 space-y-3">
+            <h4 class="font-bold text-[#456B55]">+ Registrar Venta</h4>
+            <input id="ventaDetalle" required placeholder="Ej: 15 Planchetas Stickers - Cliente Ana" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            <div class="flex gap-2">
+              <input id="ventaFecha" type="date" required class="w-1/2 px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+              <input id="ventaMonto" type="number" required placeholder="Monto ($)" class="w-1/2 px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2 rounded-xl bg-[#6E947E] text-white text-sm font-semibold">Guardar Venta</button>
+          </form>
+
+          <form onsubmit="addMovement(event, 'compra')" class="card-soft rounded-2xl p-5 space-y-3">
+            <h4 class="font-bold text-[#C86D75]">- Registrar Compra / Gasto</h4>
+            <input id="compraDetalle" required placeholder="Ej: Resma papel + tintas" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            <div class="flex gap-2">
+              <input id="compraFecha" type="date" required class="w-1/2 px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+              <input id="compraMonto" type="number" required placeholder="Monto ($)" class="w-1/2 px-3.5 py-2 rounded-xl border border-[#E5D5CC] text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2 rounded-xl bg-[#C86D75] text-white text-sm font-semibold">Guardar Compra</button>
+          </form>
+        </div>
+
+        <div class="card-soft rounded-2xl overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#F6EFEA]">
+              <tr>
+                <th class="p-3.5">Fecha</th>
+                <th class="p-3.5">Tipo</th>
+                <th class="p-3.5">Detalle</th>
+                <th class="p-3.5 text-right">Monto</th>
+              </tr>
+            </thead>
+            <tbody id="movementsTableBody" class="divide-y divide-[#EFE4DD]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DRAWER CARRITO WHATSAPP -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex justify-end">
+    <div class="bg-[#FDFBF7] w-full max-w-md h-full flex flex-col justify-between p-6 shadow-2xl overflow-y-auto">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-[#EFE4DD] pb-3">
+          <h3 class="text-xl font-bold">Tu Pedido</h3>
+          <button onclick="toggleCart(false)" class="text-sm px-3 py-1 rounded-lg bg-[#F6EFEA]">Cerrar</button>
+        </div>
+        <div id="cartItemsList" class="space-y-3"></div>
+      </div>
+
+      <div class="border-t border-[#EFE4DD] pt-4 space-y-3 mt-6">
+        <input id="clientName" placeholder="Tu nombre y apellido" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] bg-white text-sm" />
+        <select id="clientDelivery" class="w-full px-3.5 py-2 rounded-xl border border-[#E5D5CC] bg-white text-sm">
+          <option value="Retiro en Pedro Luro">Retiro en taller (Pedro Luro)</option>
+          <option value="Envío a domicilio">Envío a domicilio</option>
+          <option value="Correo Argentino">Envío por Correo Argentino</option>
+        </select>
+        <div id="cartTotalsBox" class="p-3.5 rounded-xl bg-[#F6EFEA] text-sm space-y-1"></div>
+        <button onclick="sendOrderWhatsApp()" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm shadow-md">
+          Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#EFE4DD] bg-[#F6EFEA]/60 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6B5B56]">
+      <div>
+        <strong class="text-[#3D312E]">PAPELERÍA CREATIVA</strong> · PAPELERÍA CREATIVA, LIBRERÍA Y DETALLES PERSONALIZADOS · PEDIDOS HECHOS CON AMOR
+      </div>
+      <div>Papelina Impresiones · Todos los derechos reservados</div>
+    </div>
+  </footer>
+
+  <script>
+    // ================= CONFIGURACIÓN PRINCIPAL =================
+    const WHATSAPP_NUMBER = "5492910000000"; // <-- REEMPLAZA CON TU NÚMERO REAL (ej: 5492914123456)
+    const ADMIN_PIN = "1234"; // <-- CLAVE RÁPIDA DE ACCESO AL PANEL ADMIN
+
+    // ================= ESTADO INICIAL =================
+    let insumos = JSON.parse(localStorage.getItem('papelina_insumos')) || [
+      { id: 'i1', nombre: 'Papel Fotográfico Autoadhesivo A4', precioLote: 12000, cantidadLote: 50 },
+      { id: 'i2', nombre: 'Papel Obra 90g A4 (Resma)', precioLote: 9500, cantidadLote: 500 },
+      { id: 'i3', nombre: 'Cartón Gris 2mm (Plancha)', precioLote: 4500, cantidadLote: 4 },
+      { id: 'i4', nombre: 'Espiral Metálico / Plástico', precioLote: 8000, cantidadLote: 20 },
+      { id: 'i5', nombre: 'Laminado Frío / Térmico A4', precioLote: 11000, cantidadLote: 50 },
+      { id: 'i6', nombre: 'Tinta + Desgaste Impresión A4', precioLote: 10000, cantidadLote: 100 }
+    ];
+
+    let productos = JSON.parse(localStorage.getItem('papelina_productos')) || [
+      {
+        id: 'p1',
+        nombre: 'Plancheta Stickers Troquelados A4',
+        categoria: 'Stickers',
+        desc: 'Papel fotográfico brillante autoadhesivo resistentes a salpicaduras.',
+        receta: [{ insumoId: 'i1', cant: 1 }, { insumoId: 'i6', cant: 1 }],
+        costoFijo: 300,
+        margen: 90,
+        zonaMin: 1200,
+        zonaMax: 1800,
+        tier2Min: 10, tier2Disc: 15,
+        tier3Min: 30, tier3Disc: 25
+      },
+      {
+        id: 'p2',
+        nombre: 'Agenda Personalizada A5 2027',
+        categoria: 'Agendas',
+        desc: 'Tapa dura laminada personalizada, 100 hojas 90g, cierre elástico.',
+        receta: [{ insumoId: 'i2', cant: 50 }, { insumoId: 'i3', cant: 0.5 }, { insumoId: 'i4', cant: 1 }, { insumoId: 'i5', cant: 2 }, { insumoId: 'i6', cant: 25 }],
+        costoFijo: 1800,
+        margen: 75,
+        zonaMin: 13500,
+        zonaMax: 18000,
+        tier2Min: 5, tier2Disc: 10,
+        tier3Min: 15, tier3Disc: 18
+      },
+      {
+        id: 'p3',
+        nombre: 'Tarjetas Personales / Gracias x100',
+        categoria: 'Papelería Comercial',
+        desc: 'Impresión full color alta definición en papel ilustración/matelina grueso.',
+        receta: [{ insumoId: 'i1', cant: 10 }, { insumoId: 'i6', cant: 10 }],
+        costoFijo: 900,
+        margen: 80,
+        zonaMin: 7500,
+        zonaMax: 11000,
+        tier2Min: 3, tier2Disc: 10,
+        tier3Min: 5, tier3Disc: 20
+      }
+    ];
+
+    let movements = JSON.parse(localStorage.getItem('papelina_movements')) || [
+      { id: 'm1', fecha: new Date().toISOString().slice(0, 10), tipo: 'venta', detalle: '2 Agendas Personalizadas A5', monto: 28000 },
+      { id: 'm2', fecha: new Date().toISOString().slice(0, 10), tipo: 'compra', detalle: 'Papel fotográfico y espirales', monto: 14500 }
+    ];
+
+    let cart = [];
+    let selectedCategory = 'Todas';
+    let currentRecipe = [];
+    let adminUnlocked = false;
+
+    const money = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+
+    function saveAllStorage() {
+      localStorage.setItem('papelina_insumos', JSON.stringify(insumos));
+      localStorage.setItem('papelina_productos', JSON.stringify(productos));
+      localStorage.setItem('papelina_movements', JSON.stringify(movements));
+    }
+
+    // ================= CÁLCULOS DE PRODUCTO =================
+    function getInsumoUnitCost(id) {
+      const ins = insumos.find(i => i.id === id);
+      if (!ins || !ins.cantidadLote) return 0;
+      return ins.precioLote / ins.cantidadLote;
+    }
+
+    function calcProductMetrics(p) {
+      const costoDirecto = (p.receta || []).reduce((acc, item) => acc + (getInsumoUnitCost(item.insumoId) * item.cant), 0);
+      const costoTotal = costoDirecto + Number(p.costoFijo || 0);
+      const rawPrice = costoTotal * (1 + Number(p.margen || 0) / 100);
+      const precioBase = Math.ceil(rawPrice / 50) * 50; // Redondeo prolijo a $50
+      const ganancia = precioBase - costoTotal;
+      return { costoDirecto, costoTotal, precioBase, ganancia };
+    }
+
+    function getUnitPriceForQty(p, qty) {
+      const { precioBase } = calcProductMetrics(p);
+      let disc = 0;
+      if (qty >= Number(p.tier3Min)) disc = Number(p.tier3Disc);
+      else if (qty >= Number(p.tier2Min)) disc = Number(p.tier2Disc);
+      const finalUnit = Math.round((precioBase * (1 - disc / 100)) / 10) * 10;
+      return { finalUnit, disc, precioBase };
+    }
+
+    // ================= VISTA CATÁLOGO =================
+    function renderCatalog() {
+      const query = document.getElementById('searchCatalog').value.toLowerCase();
+      const cats = ['Todas', ...new Set(productos.map(p => p.categoria))];
+
+      document.getElementById('categoryFilters').innerHTML = cats.map(c => `
+        <button onclick="selectedCategory='${c}'; renderCatalog()"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${selectedCategory === c ? 'bg-[#3D312E] text-white border-[#3D312E]' : 'bg-white text-[#6B5B56] border-[#E5D5CC]'}">
+          ${c}
+        </button>
+      `).join('');
+
+      const filtered = productos.filter(p =>
+        (selectedCategory === 'Todas' || p.categoria === selectedCategory) &&
+        (p.nombre.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query))
+      );
+
+      document.getElementById('catalogGrid').innerHTML = filtered.map(p => {
+        const { precioBase } = calcProductMetrics(p);
+        const p2 = getUnitPriceForQty(p, p.tier2Min).finalUnit;
+        const p3 = getUnitPriceForQty(p, p.tier3Min).finalUnit;
+
+        return `
+          <div class="card-soft rounded-3xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F6EFEA] text-[#C86D75]">${p.categoria}</span>
+              <h3 class="text-lg font-bold text-[#3D312E]">${p.nombre}</h3>
+              <p class="text-xs text-[#6B5B56] leading-relaxed">${p.desc}</p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3 rounded-2xl bg-[#FDFBF7] border border-[#EFE4DD] space-y-1.5">
+                <div class="flex justify-between items-baseline">
+                  <span class="text-xs text-[#6B5B56]">Precio unitario:</span>
+                  <span class="text-xl font-bold text-[#3D312E]">${money(precioBase)}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="badge-discount px-2 py-0.5 rounded-lg text-[11px] font-semibold">
+                    ${p.tier2Min}+ u: ${money(p2)} (-${p.tier2Disc}%)
+                  </span>
+                  <span class="badge-discount px-2 py-0.5 rounded-lg text-[11px] font-semibold">
+                    ${p.tier3Min}+ u: ${money(p3)} (-${p.tier3Disc}%)
+                  </span>
+                </div>
+              </div>
+
+              <button onclick="addToCart('${p.id}')" class="btn-primary w-full py-2.5 rounded-xl text-sm font-semibold">
+                + Agregar al Pedido
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= CARRITO Y WHATSAPP =================
+    function addToCart(prodId) {
+      const existing = cart.find(c => c.prodId === prodId);
+      if (existing) existing.qty += 1;
+      else cart.push({ prodId, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeCartQty(prodId, delta) {
+      const item = cart.find(c => c.prodId === prodId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.prodId !== prodId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((a, b) => a + b.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalItems;
+
+      let subtotalNormal = 0;
+      let totalFinal = 0;
+
+      document.getElementById('cartItemsList').innerHTML = cart.length === 0
+        ? '<p class="text-sm text-[#6B5B56] py-8 text-center">Tu carrito está vacío.</p>'
+        : cart.map(item => {
+            const p = productos.find(x => x.id === item.prodId);
+            if (!p) return '';
+            const { finalUnit, disc, precioBase } = getUnitPriceForQty(p, item.qty);
+            subtotalNormal += precioBase * item.qty;
+            totalFinal += finalUnit * item.qty;
+
+            return `
+              <div class="p-3.5 rounded-2xl bg-white border border-[#EFE4DD] flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-bold">${p.nombre}</p>
+                  <p class="text-xs text-[#6B5B56]">${money(finalUnit)} c/u ${disc > 0 ? `<span class="text-[#456B55] font-semibold">(-${disc}%)</span>` : ''}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="changeCartQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-[#F6EFEA] font-bold">-</button>
+                  <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
+                  <button onclick="changeCartQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-[#F6EFEA] font-bold">+</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      const ahorro = subtotalNormal - totalFinal;
+      document.getElementById('cartTotalsBox').innerHTML = `
+        ${ahorro > 0 ? `<div class="flex justify-between text-[#456B55] font-semibold"><span>Ahorro por cantidad:</span><span>-${money(ahorro)}</span></div>` : ''}
+        <div class="flex justify-between text-base font-bold text-[#3D312E]"><span>Total Estimado:</span><span>${money(totalFinal)}</span></div>
+      `;
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartDrawer').classList.toggle('hidden', !open);
+    }
+
+    function sendOrderWhatsApp() {
+      if (cart.length === 0) return alert('Agrega al menos un producto al carrito.');
+      const name = document.getElementById('clientName').value.trim() || 'Cliente';
+      const delivery = document.getElementById('clientDelivery').value;
+
+      let total = 0;
+      const lines = cart.map(item => {
+        const p = productos.find(x => x.id === item.prodId);
+        const { finalUnit, disc } = getUnitPriceForQty(p, item.qty);
+        const sub = finalUnit * item.qty;
+        total += sub;
+        return `• ${item.qty}x ${p.nombre} (${money(finalUnit)} c/u${disc ? ` -${disc}%` : ''}) = *${money(sub)}*`;
+      });
+
+      const msg = [
+        `✨ *NUEVO PEDIDO - PAPELINA IMPRESIONES* ✨`,
+        `_PAPELERÍA CREATIVA, LIBRERÍA Y DETALLES PERSONALIZADOS_`,
+        ``,
+        `👤 *Cliente:* ${name}`,
+        `🚚 *Entrega:* ${delivery}`,
+        ``,
+        `*Detalle del pedido:*`,
+        ...lines,
+        ``,
+        `💰 *TOTAL ESTIMADO: ${money(total)}*`,
+        `_(Recuerda que los pedidos personalizados se confirman con el 50% de seña)_`
+      ].join('\n');
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ================= PANEL ADMIN =================
+    function openAdminAccess() {
+      if (!adminUnlocked) {
+        const pin = prompt('Ingresa tu clave de administración (por defecto: 1234):');
+        if (pin !== ADMIN_PIN) return alert('Clave incorrecta');
+        adminUnlocked = true;
+      }
+      switchMainView('admin');
+    }
+
+    function switchMainView(view) {
+      document.getElementById('viewCatalog').classList.toggle('hidden', view !== 'catalog');
+      document.getElementById('viewAdmin').classList.toggle('hidden', view !== 'admin');
+      if (view === 'admin') {
+        renderInsumos();
+        renderAdminProducts();
+        renderBalance();
+      } else {
+        renderCatalog();
+      }
+    }
+
+    function switchAdminTab(tab) {
+      ['insumos', 'productos', 'balance'].forEach(t => {
+        document.getElementById('panel' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+        btn.className = t === tab
+          ? 'admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#3D312E] text-white'
+          : 'admin-tab px-4 py-2 rounded-xl text-sm font-semibold bg-[#F6EFEA] text-[#3D312E]';
+      });
+    }
+
+    // Insumos CRUD
+    function renderInsumos() {
+      document.getElementById('insumosTableBody').innerHTML = insumos.map(i => `
+        <tr>
+          <td class="p-3.5 font-medium">${i.nombre}</td>
+          <td class="p-3.5">${money(i.precioLote)}</td>
+          <td class="p-3.5">${i.cantidadLote}</td>
+          <td class="p-3.5 font-bold text-[#C86D75]">${money(i.precioLote / i.cantidadLote)}</td>
+          <td class="p-3.5 text-right space-x-2">
+            <button onclick="editInsumo('${i.id}')" class="text-xs underline text-[#3D312E]">Editar</button>
+            <button onclick="deleteInsumo('${i.id}')" class="text-xs underline text-red-600">Borrar</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('selectInsumoReceta').innerHTML = insumos.map(i =>
+        `<option value="${i.id}">${i.nombre} (${money(i.precioLote / i.cantidadLote)} c/u)</option>`
+      ).join('');
+    }
+
+    function saveInsumo(e) {
+      e.preventDefault();
+      const id = document.getElementById('insumoId').value;
+      const obj = {
+        id: id || 'i' + Date.now(),
+        nombre: document.getElementById('insumoNombre').value,
+        precioLote: Number(document.getElementById('insumoPrecioLote').value),
+        cantidadLote: Number(document.getElementById('insumoCantidadLote').value)
+      };
+      if (id) insumos = insumos.map(i => i.id === id ? obj : i);
+      else insumos.push(obj);
+
+      e.target.reset();
+      document.getElementById('insumoId').value = '';
+      saveAllStorage();
+      renderInsumos();
+      renderAdminProducts();
+      renderCatalog();
+    }
+
+    function editInsumo(id) {
+      const i = insumos.find(x => x.id === id);
+      document.getElementById('insumoId').value = i.id;
+      document.getElementById('insumoNombre').value = i.nombre;
+      document.getElementById('insumoPrecioLote').value = i.precioLote;
+      document.getElementById('insumoCantidadLote').value = i.cantidadLote;
+    }
+
+    function deleteInsumo(id) {
+      insumos = insumos.filter(i => i.id !== id);
+      saveAllStorage();
+      renderInsumos();
+    }
+
+    // Receta y Productos Admin
+    function addInsumoToRecipe() {
+      const insumoId = document.getElementById('selectInsumoReceta').value;
+      const cant = Number(document.getElementById('cantInsumoReceta').value);
+      if (!insumoId || cant <= 0) return;
+      currentRecipe.push({ insumoId, cant });
+      renderRecipeList();
+      recalcProductPreview();
+    }
+
+    function removeRecipeItem(idx) {
+      currentRecipe.splice(idx, 1);
+      renderRecipeList();
+      recalcProductPreview();
+    }
+
+    function renderRecipeList() {
+      document.getElementById('recipeList').innerHTML = currentRecipe.map((r, idx) => {
+        const ins = insumos.find(i => i.id === r.insumoId);
+        const sub = getInsumoUnitCost(r.insumoId) * r.cant;
+        return `
+          <div class="flex justify-between items-center bg-white px-3 py-1.5 rounded-lg border border-[#EFE4DD]">
+            <span>${r.cant}x ${ins ? ins.nombre : 'Insumo'}</span>
+            <div class="flex items-center gap-3">
+              <span class="font-bold">${money(sub)}</span>
+              <button type="button" onclick="removeRecipeItem(${idx})" class="text-red-500 font-bold">×</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function recalcProductPreview() {
+      const mock = {
+        receta: currentRecipe,
+        costoFijo: Number(document.getElementById('prodCostoFijo').value || 0),
+        margen: Number(document.getElementById('prodMargen').value || 0),
+        zonaMin: Number(document.getElementById('prodZonaMin').value || 0),
+        zonaMax: Number(document.getElementById('prodZonaMax').value || 0)
+      };
+      const { costoDirecto, costoTotal, precioBase, ganancia } = calcProductMetrics(mock);
+      let zonaTag = 'Sin referencia zonal';
+      if (mock.zonaMax > 0) {
+        if (precioBase < mock.zonaMin) zonaTag = '🟢 Más económico que la zona';
+        else if (precioBase <= mock.zonaMax) zonaTag = '🟡 En rango con la zona';
+        else zonaTag = '🔴 Por encima del máximo zonal';
+      }
+
+      document.getElementById('liveCalcBox').innerHTML = `
+        <div><span class="text-xs opacity-75 block">Insumos</span><strong>${money(costoDirecto)}</strong></div>
+        <div><span class="text-xs opacity-75 block">Costo Total</span><strong>${money(costoTotal)}</strong></div>
+        <div><span class="text-xs opacity-75 block">Ganancia Unit.</span><strong class="text-[#9FD3B4]">${money(ganancia)}</strong></div>
+        <div><span class="text-xs opacity-75 block">Precio Público</span><strong class="text-lg text-[#F4A6A4]">${money(precioBase)}</strong></div>
+        <div class="text-xs bg-white/10 px-3 py-1.5 rounded-xl">${zonaTag}</div>
+      `;
+    }
+
+    function saveProduct() {
+      const id = document.getElementById('prodId').value;
+      const nombre = document.getElementById('prodNombre').value.trim();
+      if (!nombre) return alert('Escribe un nombre para el producto.');
+
+      const obj = {
+        id: id || 'p' + Date.now(),
+        nombre,
+        categoria: document.getElementById('prodCategoria').value.trim() || 'Papelería',
+        desc: document.getElementById('prodDesc').value.trim(),
+        receta: [...currentRecipe],
+        costoFijo: Number(document.getElementById('prodCostoFijo').value || 0),
+        margen: Number(document.getElementById('prodMargen').value || 0),
+        zonaMin: Number(document.getElementById('prodZonaMin').value || 0),
+        zonaMax: Number(document.getElementById('prodZonaMax').value || 0),
+        tier2Min: Number(document.getElementById('tier2Min').value || 10),
+        tier2Disc: Number(document.getElementById('tier2Disc').value || 10),
+        tier3Min: Number(document.getElementById('tier3Min').value || 30),
+        tier3Disc: Number(document.getElementById('tier3Disc').value || 20)
+      };
+
+      if (id) productos = productos.map(p => p.id === id ? obj : p);
+      else productos.push(obj);
+
+      resetProductForm();
+      saveAllStorage();
+      renderAdminProducts();
+      renderCatalog();
+    }
+
+    function editProduct(id) {
+      const p = productos.find(x => x.id === id);
+      document.getElementById('prodId').value = p.id;
+      document.getElementById('prodNombre').value = p.nombre;
+      document.getElementById('prodCategoria').value = p.categoria;
+      document.getElementById('prodDesc').value = p.desc;
+      document.getElementById('prodCostoFijo').value = p.costoFijo;
+      document.getElementById('prodMargen').value = p.margen;
+      document.getElementById('prodZonaMin').value = p.zonaMin;
+      document.getElementById('prodZonaMax').value = p.zonaMax;
+      document.getElementById('tier2Min').value = p.tier2Min;
+      document.getElementById('tier2Disc').value = p.tier2Disc;
+      document.getElementById('tier3Min').value = p.tier3Min;
+      document.getElementById('tier3Disc').value = p.tier3Disc;
+      currentRecipe = [...(p.receta || [])];
+      renderRecipeList();
+      recalcProductPreview();
+    }
+
+    function resetProductForm() {
+      document.getElementById('prodId').value = '';
+      document.getElementById('prodNombre').value = '';
+      document.getElementById('prodCategoria').value = '';
+      document.getElementById('prodDesc').value = '';
+      currentRecipe = [];
+      renderRecipeList();
+      recalcProductPreview();
+    }
+
+    function deleteProduct(id) {
+      productos = productos.filter(p => p.id !== id);
+      saveAllStorage();
+      renderAdminProducts();
+      renderCatalog();
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('adminProductsTable').innerHTML = productos.map(p => {
+        const { costoTotal, precioBase, ganancia } = calcProductMetrics(p);
+        let vsZona = '-';
+        if (p.zonaMax > 0) {
+          vsZona = precioBase <= p.zonaMax ? `🟢 ${money(p.zonaMin)} - ${money(p.zonaMax)}` : `🔴 Sup. a ${money(p.zonaMax)}`;
+        }
+        return `
+          <tr>
+            <td class="p-3.5 font-semibold">${p.nombre}</td>
+            <td class="p-3.5">${money(costoTotal)}</td>
+            <td class="p-3.5 font-bold">${money(precioBase)}</td>
+            <td class="p-3.5 text-[#456B55] font-bold">${money(ganancia)}</td>
+            <td class="p-3.5 text-xs">${vsZona}</td>
+            <td class="p-3.5 text-right space-x-2">
+              <button onclick="editProduct('${p.id}')" class="text-xs underline">Editar</button>
+              <button onclick="deleteProduct('${p.id}')" class="text-xs underline text-red-600">Borrar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Balance Mensual
+    function addMovement(e, tipo) {
+      e.preventDefault();
+      const detalle = document.getElementById(tipo === 'venta' ? 'ventaDetalle' : 'compraDetalle').value;
+      const fecha = document.getElementById(tipo === 'venta' ? 'ventaFecha' : 'compraFecha').value;
+      const monto = Number(document.getElementById(tipo === 'venta' ? 'ventaMonto' : 'compraMonto').value);
+      movements.unshift({ id: 'm' + Date.now(), fecha, tipo, detalle, monto });
+      e.target.reset();
+      saveAllStorage();
+      renderBalance();
+    }
+
+    function renderBalance() {
+      const monthInput = document.getElementById('filterMonth');
+      if (!monthInput.value) monthInput.value = new Date().toISOString().slice(0, 7);
+      const selectedMonth = monthInput.value;
+
+      const filtered = movements.filter(m => m.fecha.startsWith(selectedMonth));
+      const ventas = filtered.filter(m => m.tipo === 'venta').reduce((a, b) => a + b.monto, 0);
+      const compras = filtered.filter(m => m.tipo === 'compra').reduce((a, b) => a + b.monto, 0);
+      const neto = ventas - compras;
+
+      document.getElementById('balanceCards').innerHTML = `
+        <div class="card-soft rounded-2xl p-4"><span class="text-xs text-[#6B5B56]">Ingresos del Mes</span><p class="text-2xl font-bold text-[#456B55]">${money(ventas)}</p></div>
+        <div class="card-soft rounded-2xl p-4"><span class="text-xs text-[#6B5B56]">Compras y Gastos</span><p class="text-2xl font-bold text-[#C86D75]">${money(compras)}</p></div>
+        <div class="card-soft rounded-2xl p-4"><span class="text-xs text-[#6B5B56]">Balance Neto</span><p class="text-2xl font-bold ${neto >= 0 ? 'text-[#3D312E]' : 'text-red-600'}">${money(neto)}</p></div>
+      `;
+
+      document.getElementById('movementsTableBody').innerHTML = filtered.map(m => `
+        <tr>
+          <td class="p-3.5 text-xs">${m.fecha}</td>
+          <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${m.tipo === 'venta' ? 'bg-[#E9F2EC] text-[#456B55]' : 'bg-[#FBEAEA] text-[#C86D75]'}">${m.tipo.toUpperCase()}</span></td>
+          <td class="p-3.5">${m.detalle}</td>
+          <td class="p-3.5 text-right font-bold">${m.tipo === 'venta' ? '+' : '-'}${money(m.monto)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Inicializar
+    renderCatalog();
+    updateCartUI();
+    recalcProductPreview();
+  </script>
+</body>
+</html>
